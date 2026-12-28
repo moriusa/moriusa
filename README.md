@@ -18,6 +18,17 @@ React・TypeScriptを中心に、フロントエンド開発の実務を経験�
 
 Next.js / Hono / PostgreSQL（Neon） / Drizzle ORM / Amazon Cognito / AWS Lambda / Terraform
 
+## Mogu ｜ ごはんの輪
+
+[App Storeで見る](https://apps.apple.com/jp/app/id6805460176) ・ ソースコード非公開
+
+友人や家族を招待し、食事の写真にシールで反応できるiOSアプリです。バージョン2.0ではホーム画面を刷新し、みんなの投稿を振り返る「思い出」と、自分の食事を日付から探せる「カレンダー」を追加しました。
+
+- **通信が途切れても二重投稿を防ぐ**　写真を送った直後に応答が途切れると、投稿が成功したか端末側では判断できません。そこで、投稿と送信IDをDynamoDBにまとめて記録し、再送前に保存結果を照会する仕組みにしました。応答が届かない場合や同じ投稿を同時に送った場合を、自動テストで検証しています。
+- **写真の再読み込みを減らす**　一覧用のサムネイルと拡大用の画像を使い分け、同じ写真への同時リクエストはひとつにまとめています。投稿を編集・削除したときは、該当する写真を端末のキャッシュから取り除きます。
+
+Swift / SwiftUI / Node.js / AWS Lambda / DynamoDB / Amazon S3 / AWS CDK
+
 ## あにめぐり ｜ アニメの聖地巡礼マップ
 
 [サービスを開く](https://www.animeguri.app/) ・ [ソースコード](https://github.com/moriusa/animeguri) ・ [API仕様](https://github.com/moriusa/animeguri/blob/main/apiDoc.yaml)
@@ -34,7 +45,6 @@ Next.js / MapLibre GL / Rust / Amazon S3 / CloudFront / AWS CDK
 
 React Native / Expo / Firebase / Zod / Vitest
 
-## ほかのiOSアプリ
+## ほかの作品
 
 - [Pico](https://apps.apple.com/us/app/pico-画像圧縮-変換/id6803106033)　画像を圧縮したり、ファイル形式を変換したりできるアプリです。
-- [Mogu](https://apps.apple.com/us/app/mogu-ごはんの輪/id6805460176)　親しい友人や家族と食事の記録を共有できるクローズドSNSです。
